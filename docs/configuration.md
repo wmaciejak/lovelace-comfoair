@@ -19,7 +19,7 @@ Entity IDs are examples of roles. Select the actual entities from your installat
 | `show_intelligence` | Boolean | Enabled when unset. Set `false` to hide all insight panels. |
 | `show_legend` | Boolean | Hidden when unset. Shows the temperature color legend. |
 
-The editor offers MQTT/ESPHome profiles, a device selector, previews, and diagnostics. These are editor actions rather than persistent YAML options.
+The editor offers MQTT, ESPHome, and Zehnder ComfoConnect profiles, a device selector, previews, and diagnostics. These are editor actions rather than persistent YAML options. For ComfoConnect, select its `fan.*` entity as the primary entity and choose the matching device in the profile. The profile recognizes English and German entity-name suffixes and fills its standard card defaults only where the current configuration has no value. Optional diagnostic entities must be enabled in the integration first.
 
 Profile application fills empty assignments. Explicit repairs can replace an entity ID absent from HA. They preserve live assignments and unavailable-but-registered entities. A primary entity change clears previous sensor assignments before automatic detection.
 
@@ -80,6 +80,8 @@ Unknown and unavailable values do not appear as healthy states. A remaining-days
 | --- | --- | --- |
 | `airflow_control` | `select`, `input_select` | Select an advertised airflow direction. |
 | `operating_mode_control` | `select`, `input_select` | Select an advertised operating mode. |
+| `boost_mode_control` | `select`, `input_select` | Start or cancel one of the boost durations exposed by an integration. |
+| `bypass_mode_control` | `select`, `input_select` | Select an advertised bypass mode. |
 | `boost_control` | `switch`, `input_boolean` | Enable/disable the mapped boost control. |
 | `boost_duration` | `number`, `input_number` | Change the integration/helper duration value. |
 | `filter_reset` | `button`, `input_button` | Press the reset action after confirmation. |

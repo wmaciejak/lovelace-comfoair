@@ -113,6 +113,7 @@ export class MqttComfoairCardEditor extends LitElement implements LovelaceCardEd
     <option value="">—</option>
     <option value="mqtt">MQTT</option>
     <option value="esphome">ESPHome</option>
+    <option value="comfoconnect">Zehnder ComfoConnect</option>
   </select>
 </label>
 

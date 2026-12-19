@@ -28,7 +28,7 @@ console.info(
   type: CARD_TYPE,
   name: 'MQTT Comfoair Card',
   preview: false,
-  description: 'Control a CA350/550 ventilation unit (hacomfoairmqtt) via MQTT.',
+  description: 'Control compatible ComfoAir ventilation entities from Home Assistant.',
 });
 
 // Strömungspfade (SVG-userSpace 0 0 440 132) — als Konstanten, damit das sichtbare <path>

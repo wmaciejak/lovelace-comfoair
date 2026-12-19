@@ -81,6 +81,8 @@ export interface ComfoairCardConfig extends LovelaceCardConfig {
   show_controls?: boolean;
   airflow_control?: string;
   operating_mode_control?: string;
+  boost_mode_control?: string;
+  bypass_mode_control?: string;
   boost_control?: string;
   boost_duration?: string;
   filter_reset?: string;

@@ -2,8 +2,10 @@ import { ComfoairCardConfig, DetectHass, HassEntityLike } from './types';
 import { localize } from './localize';
 
 export const CONTROL_DEFINITIONS = [
-  { key: 'airflow_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['fancontrol', 'fan_control', 'airflow'] },
-  { key: 'operating_mode_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['operating_mode', 'operation_mode', 'auto_manual'] },
+  { key: 'airflow_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['fancontrol', 'fan_control', 'airflow', 'balance_mode'] },
+  { key: 'operating_mode_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['operating_mode', 'operation_mode', 'auto_manual', 'ventilation_mode'] },
+  { key: 'boost_mode_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['boost_timeout', 'boost_mode'] },
+  { key: 'bypass_mode_control', kind: 'select', domains: ['select', 'input_select'], keywords: ['bypass_mode'] },
   { key: 'boost_duration', kind: 'number', domains: ['number', 'input_number'], keywords: ['boost_duration', 'boost_time'] },
   { key: 'boost_control', kind: 'switch', domains: ['switch', 'input_boolean'], keywords: ['boost'] },
   { key: 'filter_interval', kind: 'number', domains: ['number', 'input_number'], keywords: ['filter_weeks', 'filter_interval'] },

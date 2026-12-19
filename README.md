@@ -3,7 +3,7 @@
 <p align="center">
   <strong>A complete ventilation dashboard for Home Assistant.</strong><br>
   Live airflow, native controls, useful insights, and optional persistent automations.<br>
-  Built for compatible ComfoAir, AERISnext, MQTT, and ESPHome installations.
+  Built for compatible ComfoAir, ComfoConnect, AERISnext, MQTT, and ESPHome installations.
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 ComfoAir Card brings your ventilation measurements and controls into one Lovelace card. Start with a `climate`, `fan`, or speed `select` entity. Add the sensors and actions that your integration provides. Use the full airflow view or a compact layout for smaller dashboards.
 
-The card works through existing Home Assistant entities. Device support depends on your gateway and firmware. Optional backend packages provide timers, schedules, alerts, and demand control in Home Assistant.
+The card works through existing Home Assistant entities. Device support depends on your gateway and firmware. It supports the Zehnder ComfoConnect custom integration through its native fan, select, and sensor entities. Optional backend packages provide timers, schedules, alerts, and demand control in Home Assistant.
 
 ## Features
 
@@ -151,12 +151,12 @@ Profile application preserves existing assignments. A change to the primary enti
 | Primary entity | Available controls |
 | --- | --- |
 | `climate.*` | Advertised fan modes and a temperature setpoint when the entity supports it. |
-| `fan.*` | Percentage control and advertised presets when the entity supports them. |
+| `fan.*` | Percentage control and advertised presets when the entity supports them, including the ComfoConnect fan's three speeds and Auto/Manual modes. |
 | `select.*` | The entity's advertised speed options. |
 
 The optional backend also accepts `input_select.*` targets. The card's primary entity accepts the three domains above.
 
-Legacy CA350/550 installations can use [hacomfoairmqtt / comfoair2mqtt](https://github.com/adorobis/hacomfoairmqtt). Native AERISnext support depends on the entities that your ESPHome gateway exposes. A gateway with sensors alone still needs a suitable control entity for the primary card.
+For [Zehnder ComfoConnect](https://github.com/michaelarnauts/home-assistant-comfoconnect), set the integration's `fan.*` entity as the primary card entity, then choose the **Zehnder ComfoConnect** profile and its device in the editor to map available sensors and selectors. The profile recognizes the integration's standard English entity names and German names such as `aussenlufttemperatur` and `luftmenge_zuluft`. It also suggests the matching history, filter, alarm, and summer-advice entities when available. Fan speed, Auto/Manual preset, balance, bypass, ventilation mode, and boost duration use the integration's native HA entities. Enable optional diagnostic sensors on the integration page before mapping them. Legacy CA350/550 installations can use [hacomfoairmqtt / comfoair2mqtt](https://github.com/adorobis/hacomfoairmqtt). Native AERISnext support depends on the entities that your ESPHome gateway exposes. A gateway with sensors alone still needs a suitable control entity for the primary card.
 
 ## Configuration examples
 
